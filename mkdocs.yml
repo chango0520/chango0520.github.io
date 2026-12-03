@@ -1,0 +1,44 @@
+site_name: Chango Notes
+site_url: https://chango0520.github.io/
+repo_url: https://github.com/chango0520/chango0520.github.io
+repo_name: chango0520/chango0520.github.io
+
+theme:
+  name: material
+  language: zh
+  palette:
+    # 默认跟随系统明暗，并提供右上角切换按钮
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: 暗黑模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: 亮色模式
+  features:
+    - navigation.instant
+    - navigation.sections
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - admonition
+  - pymdownx.details
+  - tables
+
+nav:
+  - 首页: index.md
+  - 笔记:
+      - Zig 0.17.1 学习笔记: notes/zig_0_17_1.md
