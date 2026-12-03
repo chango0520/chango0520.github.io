@@ -3,23 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chango 的技术笔记</title>
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <title>Chango Notes</title>
+  <!-- 1. 默认引入 vue.css，并给它加上 id="theme-style" -->
+  <link id="theme-style" rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
+  <style>
+    /* 右上角悬浮切换按钮样式 */
+    #dark-toggle {
+      position: fixed;
+      top: 14px;
+      right: 20px;
+      z-index: 999;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #8884;
+      background: rgba(128, 128, 128, 0.15);
+      color: inherit;
+      cursor: pointer;
+      font-size: 13px;
+    }
+  </style>
 </head>
 <body>
-  <div id="app">加载中...</div>
+  <button id="dark-toggle" onclick="toggleTheme()">🌙 暗黑</button>
+  <div id="app">Coming soon...</div>
+
   <script>
+    const themes = {
+      light: '//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css',
+      dark: '//cdn.jsdelivr.net/npm/docsify@4/lib/themes/dark.css'
+    };
+
+    function applyTheme(mode) {
+      document.getElementById('theme-style').href = themes[mode];
+      document.getElementById('dark-toggle').textContent = mode === 'dark' ? '☀️ 亮色' : '🌙 暗黑';
+      localStorage.setItem('docsify-theme', mode);
+    }
+
+    function toggleTheme() {
+      const current = localStorage.getItem('docsify-theme') || 'light';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    // 页面加载时恢复上次选择（或自动跟随系统深色模式）
+    const saved = localStorage.getItem('docsify-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(saved);
+
     window.$docsify = {
       name: 'Chango Notes',
       repo: 'chango0520/chango0520.github.io',
       loadSidebar: true,
-      subMaxLevel: 3, // 自动把文章里的 H2/H3 提取成右侧/左侧子目录，很适合你这篇长笔记
+      subMaxLevel: 3,
       search: 'auto'
     };
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
-  <!-- 加载 Zig 代码高亮支持 -->
   <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-zig.min.js"></script>
 </body>
 </html>
