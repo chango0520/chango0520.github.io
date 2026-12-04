@@ -10,8 +10,8 @@ theme:
   name: material
   custom_dir: overrides
   language: zh
-  logo: assets/logo.svg
-  favicon: assets/logo.svg
+  logo: assets/logo.svg        # 透明底白字形，深浅 header 都不露方块
+  favicon: assets/favicon.svg  # 带深青底，浏览器标签栏里才立得住
   # 不加载 Google Fonts：中文优先走系统字体栈，避免国内首屏字体闪烁
   font: false
   palette:
@@ -41,6 +41,7 @@ theme:
     - navigation.footer
     - navigation.tracking
     - content.action.edit
+    - content.tabs.link
 
 extra_css:
   - stylesheets/extra.css
@@ -66,7 +67,14 @@ markdown_extensions:
   - md_in_html
   - admonition
   - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.keys
+  - footnotes
   - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
 
 nav:
   - 首页: index.md
