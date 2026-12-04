@@ -1,21 +1,32 @@
 site_name: Chango Notes
 site_url: https://chango0520.github.io/
+site_description: "Chango 的学习笔记：51 单片机、Zig、底层系统编程与调试踩坑。"
+copyright: "Copyright &copy; 2026 Chango"
 repo_url: https://github.com/chango0520/chango0520.github.io
 repo_name: chango0520/chango0520.github.io
+edit_uri: edit/main/docs/
 
 theme:
   name: material
   custom_dir: overrides
   language: zh
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  # 不加载 Google Fonts：中文优先走系统字体栈，避免国内首屏字体闪烁
+  font: false
   palette:
     # 默认跟随系统明暗，并提供右上角切换按钮
     - media: "(prefers-color-scheme: light)"
       scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: 暗黑模式
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
         name: 亮色模式
@@ -28,6 +39,8 @@ theme:
     - content.code.copy
     - navigation.top
     - navigation.footer
+    - navigation.tracking
+    - content.action.edit
 
 extra_css:
   - stylesheets/extra.css
@@ -37,7 +50,8 @@ hooks:
 
 plugins:
   - search:
-      # 分隔符里含零宽空格 U+200B，配合 hooks/zh_search.py 的中文分词
+      # 分隔符含零宽空格 U+200B：Material 内置 jieba 会把中文切成 词+零宽空格，
+      # 这里必须把 U+200B 当分隔符，否则整段中文仍会被当成一个 token（搜不到）
       separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
 
 markdown_extensions:
