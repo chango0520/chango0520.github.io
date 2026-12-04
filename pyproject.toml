@@ -3,5 +3,6 @@ name = "chango0520-github-io"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "jieba>=0.42.1",
     "mkdocs-material>=9.8.2",
 ]

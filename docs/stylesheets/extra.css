@@ -1,0 +1,57 @@
+/* 首页 hero */
+.hero {
+  margin: 2.2rem 0 1.6rem;
+}
+
+.hero h1 {
+  margin: 0 0 .6rem;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.hero__sub {
+  margin: 0;
+  max-width: 32rem;
+  color: var(--md-default-fg-color--light);
+  font-size: .86rem;
+  line-height: 1.8;
+}
+
+/* 首页入口卡片：留白稍紧一点 */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  padding: 1rem 1.1rem;
+  border-radius: .5rem;
+}
+
+/* 笔记底部更新时间 */
+.note-updated {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 2.6rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  font-size: .72rem;
+}
+
+.note-updated__dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--md-accent-fg-color);
+}
+
+/* 404 */
+.notfound h1 {
+  margin-bottom: .4rem;
+  font-size: 2.6rem;
+  letter-spacing: .04em;
+}
+
+.notfound p {
+  color: var(--md-default-fg-color--light);
+}

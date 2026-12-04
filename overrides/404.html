@@ -1,0 +1,15 @@
+{#- 只覆盖 404 页，不碰 main.html；迁移到别的构建器时删掉这个目录即可 -#}
+{% extends "main.html" %}
+
+{% block content %}
+  <div class="notfound">
+    <h1>404</h1>
+    <p>这个地址没有对应的笔记 —— 可能是我改了文件名，或者链接抄错了。</p>
+    <p>
+      <a href="/" class="md-button md-button--primary">回首页</a>
+      <a href="/51/all/" class="md-button">浏览 51 单片机笔记</a>
+    </p>
+    <hr>
+    <p><small>如果是从别处点进来的，可以直接用右上角的搜索找关键词。</small></p>
+  </div>
+{% endblock %}

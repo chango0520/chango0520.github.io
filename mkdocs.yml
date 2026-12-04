@@ -5,6 +5,7 @@ repo_name: chango0520/chango0520.github.io
 
 theme:
   name: material
+  custom_dir: overrides
   language: zh
   palette:
     # 默认跟随系统明暗，并提供右上角切换按钮
@@ -25,15 +26,30 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - navigation.top
+    - navigation.footer
+
+extra_css:
+  - stylesheets/extra.css
+
+hooks:
+  - hooks/updated.py
 
 plugins:
-  - search
+  - search:
+      # 分隔符里含零宽空格 U+200B，配合 hooks/zh_search.py 的中文分词
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
 
 markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.superfences
   - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
   - admonition
   - pymdownx.details
   - tables
