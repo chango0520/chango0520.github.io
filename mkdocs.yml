@@ -47,6 +47,7 @@ nav:
           - 总览: 51/all.md
           - 串口: 51/uart.md
           - 按键和数码管: 51/Key_Nixie.md
+          - 超声波: 51/ultrasound.md
           - DS1302: 51/DS1302.md
           - DS18B20: 51/DS18B20.md
           - PCF8591: 51/PCF8591.md
