@@ -41,4 +41,14 @@ markdown_extensions:
 nav:
   - 首页: index.md
   - 笔记:
-      - Zig 0.17.1 学习笔记: notes/zig_0_17_1.md
+      - Zig笔记: 
+          - Ziglings笔记: zig/zig_0_17_1.md
+      - 蓝桥杯单片机组学习笔记: 
+          - 总览: 51/all.md
+          - 串口: 51/uart.md
+          - 按键和数码管: 51/Key_Nixie.md
+          - DS1302: 51/DS1302.md
+          - DS18B20: 51/DS18B20.md
+          - PCF8591: 51/PCF8591.md
+          - NE555: 51/NE555.md
+          - AT24C02: 51/e2prom.md
